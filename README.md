@@ -36,6 +36,8 @@ A API sobe em `http://localhost:8081`. Os dados ficam em memória e são apagado
 
 [Swagger UI](https://api-spring-nsa3.onrender.com/swagger-ui/index.html) no Render.
 
+> Hospedado no plano gratuito: após um período sem uso o serviço hiberna, e a primeira requisição pode levar cerca de 1 minuto.
+
 ## Próximos passos
 
 - Validação dos dados
