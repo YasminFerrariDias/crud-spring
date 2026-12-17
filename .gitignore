@@ -1,6 +1,9 @@
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
+/courses.mv.db
+/courses.trace.db
+/courses.lock.db
 !**/src/main/**/target/
 !**/src/test/**/target/
 

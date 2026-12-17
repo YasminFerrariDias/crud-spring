@@ -18,7 +18,9 @@ public class CrudSpringApplication {
 	@Bean
 	CommandLineRunner initDatabase(CourseRepository courseRepository) {
 		return args -> {
-			courseRepository.deleteAll();
+			if (courseRepository.count() > 0) {
+				return;
+			}
 
 			Course c = new Course();
 			c.setName("Angular com Spring");
