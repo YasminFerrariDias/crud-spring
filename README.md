@@ -1,6 +1,6 @@
 # Crud-Spring
 
-API REST de cursos desenvolvida com Java e Spring Boot, baseada no curso CRUD Angular + Spring da Loiane Groner. Projeto de estudo em desenvolvimento.
+API REST de cursos desenvolvida com Java e Spring Boot, baseada no curso CRUD Angular + Spring da Loiane Groner. Consumida pelo front [Crud-Angular](https://github.com/YasminFerrariDias/crud-angular). Projeto de estudo em desenvolvimento.
 
 ## Tecnologias
 
@@ -32,8 +32,14 @@ A API sobe em `http://localhost:8081`. Os dados ficam em memória e são apagado
 | PUT | `/api/courses/{id}` | Atualiza um curso |
 | DELETE | `/api/courses/{id}` | Remove um curso |
 
+## Deploy
+
+[Swagger UI](https://api-spring-nsa3.onrender.com/swagger-ui/index.html) no Render.
+
+> Hospedado no plano gratuito: após um período sem uso o serviço hiberna, e a primeira requisição pode levar cerca de 1 minuto.
+
 ## Próximos passos
 
 - Validação dos dados
 - Testes do controller
-- Integração com o front-end em Angular
+- Migrar para PostgreSQL
