@@ -36,7 +36,7 @@ public class Course {
 
     @NotBlank
     @Size(max = 100)
-    @Pattern(regexp = "Back-end|Front-end")
+    @Pattern(regexp = "(?i)Back-end|Front-end")
     @Column(length = 100, nullable = false)
     private String category;
 

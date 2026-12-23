@@ -18,18 +18,18 @@ import org.springframework.web.bind.annotation.RestController;
 import com.yasmin.crud_spring.model.Course;
 import com.yasmin.crud_spring.repository.CourseRepository;
 
-import lombok.AllArgsConstructor;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import lombok.AllArgsConstructor;
 
 @RestController
-@RequestMapping("api/courses")
+@RequestMapping("/api/courses")
 @AllArgsConstructor
 @Validated
 public class CourseController {
 
-    private CourseRepository courseRepository;
+    private final CourseRepository courseRepository;
 
     @GetMapping
     public List<Course> list() {
@@ -55,6 +55,7 @@ public class CourseController {
             .map(recordFound -> {
                 recordFound.setName(course.getName());
                 recordFound.setCategory(course.getCategory());
+                recordFound.setStatus(course.getStatus());
                 Course updated = courseRepository.save(recordFound);
 
                 return ResponseEntity.ok().body(updated);
