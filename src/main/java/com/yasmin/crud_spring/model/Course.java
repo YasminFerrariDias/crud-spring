@@ -23,26 +23,4 @@ import org.hibernate.annotations.SQLRestriction;
 @JsonIgnoreProperties(value = { "_id" }, allowGetters = true)
 public class Course {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Schema(readOnly = true)
-    @JsonProperty("_id")
-    private Long id;
-
-    @NotBlank
-    @Size(min = 5, max = 100)
-    @Column(length = 100, nullable = false)
-    private String name;
-
-    @NotBlank
-    @Size(max = 100)
-    @Pattern(regexp = "(?i)Back-end|Front-end")
-    @Column(length = 100, nullable = false)
-    private String category;
-
-    @NotBlank
-    @Size(max = 10)
-    @Pattern(regexp = "Ativo|Inativo")
-    @Column(length = 10, nullable = false)
-    private String status = "Ativo";
 }
