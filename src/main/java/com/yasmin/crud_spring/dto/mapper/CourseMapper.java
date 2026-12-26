@@ -3,13 +3,14 @@ package com.yasmin.crud_spring.dto.mapper;
 import org.springframework.stereotype.Component;
 
 import com.yasmin.crud_spring.dto.CourseDTO;
+import com.yasmin.crud_spring.enums.Category;
 import com.yasmin.crud_spring.model.Course;
 
 @Component
 public class CourseMapper {
 
     public CourseDTO toDTO(Course course) {
-        return new CourseDTO(course.getId(), course.getName(), course.getCategory());
+        return new CourseDTO(course.getId(), course.getName(), course.getCategory().getValue());
     }
 
 
@@ -19,7 +20,7 @@ public class CourseMapper {
 
     public Course updateEntity(CourseDTO courseDTO, Course course) {
         course.setName(courseDTO.name());
-        course.setCategory(courseDTO.category());
+        course.setCategory(Category.fromValue(courseDTO.category()));
         return course;
     }
 }
