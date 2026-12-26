@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.yasmin.crud_spring.model.Course;
+import com.yasmin.crud_spring.dto.CourseDTO;
 import com.yasmin.crud_spring.service.CourseService;
 
 import jakarta.validation.Valid;
@@ -33,24 +33,24 @@ public class CourseController {
     }
 
     @GetMapping
-    public List<Course> list() {
+    public List<CourseDTO> list() {
         return courseService.list();
     }
 
     @GetMapping("/{id}")
-    public Course findById(@PathVariable @NotNull @Positive Long id) {
+    public CourseDTO findById(@PathVariable @NotNull @Positive Long id) {
         return courseService.findById(id);
     }
     
     @PostMapping
     @ResponseStatus(code = HttpStatus.CREATED)
-    public Course create(@Valid @RequestBody Course course) {
-        return courseService.create(course);
+    public CourseDTO create(@Valid @RequestBody CourseDTO courseDTO) {
+        return courseService.create(courseDTO);
     }
 
     @PutMapping("/{id}")
-    public Course update(@PathVariable @NotNull @Positive Long id, @Valid @RequestBody Course course) {
-        return courseService.update(id, course);
+    public CourseDTO update(@PathVariable @NotNull @Positive Long id, @Valid @RequestBody CourseDTO courseDTO) {
+        return courseService.update(id, courseDTO);
     }
 
     @DeleteMapping("/{id}")

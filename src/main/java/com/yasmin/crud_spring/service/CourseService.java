@@ -1,8 +1,11 @@
 package com.yasmin.crud_spring.service;
 
 import java.util.List;
+
 import org.springframework.stereotype.Service;
 
+import com.yasmin.crud_spring.dto.CourseDTO;
+import com.yasmin.crud_spring.dto.mapper.CourseMapper;
 import com.yasmin.crud_spring.exception.RecordNotFoundException;
 import com.yasmin.crud_spring.model.Course;
 import com.yasmin.crud_spring.repository.CourseRepository;
@@ -11,35 +14,41 @@ import com.yasmin.crud_spring.repository.CourseRepository;
 public class CourseService {
     
     private final CourseRepository courseRepository;
+    private final CourseMapper courseMapper;
 
-    public CourseService(CourseRepository courseRepository) {
+    public CourseService(CourseRepository courseRepository, CourseMapper courseMapper) {
         this.courseRepository = courseRepository;
+        this.courseMapper = courseMapper;
     }
 
-    public List<Course> list() {
-        return courseRepository.findAll();
+    public List<CourseDTO> list() {
+        return courseRepository.findAll()
+            .stream()
+            .map(courseMapper::toDTO)
+            .toList();
     }
 
-    public Course findById(Long id) {
-        return courseRepository.findById(id).orElseThrow(() -> new RecordNotFoundException(id));
+    public CourseDTO findById(Long id) {
+        return courseMapper.toDTO(findCourseById(id));
     }
 
-    public Course create(Course course) {
-        return courseRepository.save(course);
+    public CourseDTO create(CourseDTO courseDTO) {
+        Course course = courseMapper.toEntity(courseDTO);
+        return courseMapper.toDTO(courseRepository.save(course));
     }
 
-    public Course update(Long id, Course course) {
-        return courseRepository.findById(id)
-            .map(recordFound -> {
-                recordFound.setName(course.getName());
-                recordFound.setCategory(course.getCategory());
-                recordFound.setStatus(course.getStatus());
-                return courseRepository.save(recordFound);
-            }).orElseThrow(() -> new RecordNotFoundException(id));
+    public CourseDTO update(Long id, CourseDTO courseDTO) {
+        Course course = findCourseById(id);
+        courseMapper.updateEntity(courseDTO, course);
+        return courseMapper.toDTO(courseRepository.save(course));
     }
 
     public void delete(Long id) {
-        courseRepository.delete(courseRepository.findById(id)
-            .orElseThrow(() -> new RecordNotFoundException(id)));
+        courseRepository.delete(findCourseById(id));
+    }
+
+    private Course findCourseById(Long id) {
+        return courseRepository.findById(id)
+            .orElseThrow(() -> new RecordNotFoundException(id));
     }
 }
